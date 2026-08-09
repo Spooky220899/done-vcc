@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff5c9d">
+<title>اختبار HAYA مع جوجيتك 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p1:#ff4d8d; --p2:#ff7aad; --p3:#ffaecb; --p4:#ffd3e3;
+  --bg1:#fff0f6; --bg2:#ffdfea;
+  --txt:#6d2542; --txt-soft:#a04a6e;
+  --green:#16a34a; --green-bg:#e6f9ee; --green-bd:#86dba8;
+  --red:#e11d48; --red-bg:#ffe4ea; --red-bd:#ff9db4;
+  --white:rgba(255,255,255,.88);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 55%,#ffc9de 100%);
+  background-attachment:fixed;
+  color:var(--txt);
+  padding:18px 14px 60px;
+  overflow-x:hidden;
+  line-height:1.8;
+}
+#hearts-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.heart{position:absolute;bottom:-60px;animation:floatUp linear infinite;opacity:.30;user-select:none}
+@keyframes floatUp{
+  0%{transform:translateY(0) translateX(0) rotate(0deg) scale(.7);opacity:0}
+  12%{opacity:.35}
+  100%{transform:translateY(-115vh) translateX(30px) rotate(360deg) scale(1.15);opacity:0}
+}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto}
+
+.card{
+  background:var(--white);
+  backdrop-filter:blur(10px);
+  border-radius:26px;
+  padding:30px 26px;
+  box-shadow:0 12px 34px rgba(255,77,141,.16), inset 0 1px 0 rgba(255,255,255,.9);
+  border:1px solid rgba(255,255,255,.75);
+  animation:pop .5s ease both;
+}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+
+/* ===== Start screen ===== */
+.logo-circle{
+  width:92px;height:92px;margin:0 auto 6px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#ff9ec2,#ff4d8d 70%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:42px;
+  box-shadow:0 8px 22px rgba(255,77,141,.4);
+  animation:beat 2s infinite;
+}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.gogitek-name{
+  text-align:center;font-weight:900;color:var(--p1);
+  font-size:1.05rem;letter-spacing:1px;margin-bottom:4px;
+}
+.start-title{
+  text-align:center;font-size:clamp(1.5rem,5vw,2.1rem);font-weight:900;
+  background:linear-gradient(90deg,#ff4d8d,#ff8ab3,#ff4d8d);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:6px;
+}
+.start-sub{
+  text-align:center;color:var(--txt-soft);font-weight:600;margin-bottom:18px;font-size:clamp(.9rem,3vw,1.02rem);
+}
+.haya-badge{
+  display:block;margin:0 auto 18px;width:fit-content;
+  background:linear-gradient(90deg,var(--p1),var(--p2));
+  color:#fff;font-weight:800;font-size:1.1rem;
+  padding:10px 30px;border-radius:999px;
+  box-shadow:0 6px 18px rgba(255,77,141,.35);
+  animation:beat 2s infinite;
+}
+.info-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.chip{
+  background:#fff;border:1.5px dashed var(--p3);color:var(--txt-soft);
+  border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:700;
+}
+.btn{
+  display:block;width:100%;
+  border:none;cursor:pointer;
+  background:linear-gradient(90deg,var(--p1),var(--p2));
+  color:#fff;font-family:inherit;font-weight:800;font-size:1.1rem;
+  padding:15px 20px;border-radius:999px;
+  box-shadow:0 8px 22px rgba(255,77,141,.35);
+  transition:transform .18s, box-shadow .18s, filter .18s;
+}
+.btn:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 12px 28px rgba(255,77,141,.45);filter:brightness(1.05)}
+.btn:active{transform:scale(.97)}
+.btn-soft{
+  background:#fff;color:var(--p1);
+  border:2px solid var(--p3);box-shadow:none;
+}
+.btn-soft:hover{background:var(--bg1);box-shadow:0 6px 16px rgba(255,77,141,.15)}
+.start-note{
+  text-align:center;font-size:.85rem;color:var(--txt-soft);margin-top:14px;font-weight:600;
+}
+.big-heart{font-size:1.2rem}
+
+/* ===== Quiz header ===== */
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.badge{
+  background:#fff;border:1.5px solid var(--p3);color:var(--p1);
+  font-weight:800;font-size:.83rem;padding:5px 14px;border-radius:999px;
+}
+.qnum{color:var(--txt-soft);font-weight:800;font-size:.9rem}
+.bar{height:12px;background:#ffe1ec;border-radius:999px;overflow:hidden;margin-bottom:20px;box-shadow:inset 0 1px 3px rgba(255,77,141,.15)}
+.bar-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#ff4d8d,#ff9ec2);
+  border-radius:999px;transition:width .5s ease;
+  box-shadow:0 0 10px rgba(255,77,141,.5);
+}
+#q-card{padding:24px 20px 22px}
+.sec-icon{font-size:1.4rem;margin-bottom:6px}
+#q-text{font-size:clamp(1.05rem,3.6vw,1.28rem);font-weight:800;margin-bottom:18px;line-height:1.7}
+#options{display:flex;flex-direction:column;gap:11px}
+.opt{
+  text-align:right;direction:rtl;
+  width:100%;min-height:54px;
+  background:#fff;border:2px solid var(--p3);border-radius:16px;
+  color:var(--txt);font-family:inherit;font-weight:700;font-size:.98rem;
+  padding:12px 16px;cursor:pointer;
+  transition:all .18s ease;
+  display:flex;align-items:center;gap:10px;
+}
+.opt .letter{
+  flex:0 0 30px;height:30px;border-radius:50%;
+  background:#ffe4f0;color:var(--p1);font-weight:900;font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.opt:hover:not(:disabled){background:#fff3f8;border-color:var(--p1);transform:translateX(-4px)}
+.opt:disabled{cursor:default}
+.opt.correct{
+  background:var(--green-bg);border-color:var(--green);color:var(--green);
+  animation:winPulse .5s ease;
+}
+.opt.correct .letter{background:var(--green);color:#fff}
+.opt.wrong{
+  background:var(--red-bg);border-color:var(--red);color:var(--red);
+  animation:shake .4s ease;
+}
+.opt.wrong .letter{background:var(--red);color:#fff}
+.opt.muted{opacity:.55}
+@keyframes winPulse{0%{transform:scale(1)}50%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(7px)}50%{transform:translateX(-7px)}75%{transform:translateX(4px)}}
+
+/* ===== Feedback ===== */
+.feedback{
+  margin-top:18px;border-radius:18px;padding:18px;
+  animation:pop .45s ease both;
+  border:1px solid var(--p3);background:#fffafd;
+}
+.feedback.ok{border-color:var(--green-bd);background:#f0fbf4}
+.feedback.bad{border-color:var(--red-bd);background:#fff4f7}
+.fb-msg{font-size:1.05rem;font-weight:800;margin-bottom:10px;color:var(--txt)}
+.fb-msg.ok{color:var(--green)}
+.fb-msg.bad{color:var(--red)}
+.fb-gogitek{font-weight:900}
+.fb-why{
+  background:#fff;border-radius:14px;padding:13px 15px;font-size:.93rem;
+  border:1px dashed var(--p3);margin-bottom:14px;
+}
+.fb-why b{color:var(--p1)}
+.fb-why .ans-line{color:var(--green);font-weight:800;display:block;margin-bottom:6px}
+#next-btn{width:100%}
+.next-label{font-size:.9rem}
+
+/* ===== End screen ===== */
+.end-title{text-align:center;font-size:clamp(1.4rem,5vw,1.9rem);font-weight:900;margin-bottom:14px}
+.ring-wrap{display:flex;justify-content:center;margin-bottom:16px}
+.ring{
+  --val:0deg;
+  width:150px;height:150px;border-radius:50%;
+  background:conic-gradient(var(--p1) var(--val),#ffe1ec 0);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 30px rgba(255,77,141,.25);
+  position:relative;
+}
+.ring::after{
+  content:"";position:absolute;inset:11px;border-radius:50%;background:#fff;
+}
+.ring-inner{position:relative;z-index:1;text-align:center}
+.ring-inner .num{font-size:2rem;font-weight:900;color:var(--p1);line-height:1.1}
+.ring-inner .pct{font-size:.95rem;font-weight:800;color:var(--txt-soft)}
+.score-line{text-align:center;font-weight:800;font-size:1.05rem;margin-bottom:6px;color:var(--txt-soft)}
+.rate-msg{
+  text-align:center;font-weight:900;font-size:1.15rem;color:var(--p1);
+  margin-bottom:22px;line-height:1.9;
+}
+.end-btns{display:flex;flex-direction:column;gap:12px;margin-bottom:8px}
+
+.rev-title{
+  text-align:center;font-size:clamp(1.15rem,4.5vw,1.5rem);font-weight:900;color:var(--p1);
+  margin:34px 0 6px;
+}
+.rev-title small{display:block;font-size:.85rem;color:var(--txt-soft);font-weight:700;margin-top:2px}
+.rev-item{
+  margin-bottom:12px;border-radius:18px;overflow:hidden;
+  background:#fff;border:1.5px solid var(--p3);box-shadow:0 6px 18px rgba(255,77,141,.1);
+}
+.rev-head{
+  width:100%;text-align:right;border:none;cursor:pointer;
+  background:linear-gradient(90deg,#fff0f6,#ffe4f0);
+  color:var(--txt);font-family:inherit;font-weight:800;font-size:1rem;
+  padding:15px 18px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  transition:background .2s;
+}
+.rev-head:hover{background:linear-gradient(90deg,#ffe4f0,#ffd6e6)}
+.rev-head .arrow{transition:transform .3s;color:var(--p1);font-size:.85rem}
+.rev-item.open .rev-head .arrow{transform:rotate(180deg)}
+.rev-body{
+  max-height:0;overflow:hidden;transition:max-height .5s ease;
+  background:#fffafd;
+}
+.rev-body-inner{padding:16px 20px;font-size:.95rem;color:var(--txt)}
+.rev-body-inner ul{list-style:none;padding-right:0}
+.rev-body-inner li{position:relative;padding-right:22px;margin-bottom:8px}
+.rev-body-inner li::before{content:"🌸";position:absolute;right:0;top:0;font-size:.8rem}
+.rev-body-inner .sub{font-weight:900;color:var(--p1);margin:12px 0 6px;display:block}
+.rev-body-inner .top{font-weight:800;margin-bottom:8px}
+.rev-body-inner b.hl{color:var(--p1)}
+.rev-body-inner .mini-card{
+  background:#fff;border:1px dashed var(--p3);border-radius:12px;
+  padding:10px 14px;margin-top:8px;font-size:.9rem;
+}
+.footer{text-align:center;margin-top:30px;color:var(--txt-soft);font-weight:700;font-size:.9rem}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.anim-up{animation:fadeInUp .5s ease both}
+</style>
+</head>
+<body>
+
+<div id="hearts-bg"></div>
+
+<main>
+  <!-- ===== شاشة البداية ===== -->
+  <section id="start-screen" class="card">
+    <div class="logo-circle">💗</div>
+    <div class="gogitek-name">جوجيتك</div>
+    <h1 class="start-title">اختبر معلوماتك مع جوجيتك</h1>
+    <div class="haya-badge">أهلاً يا HAYA 🌸</div>
+    <p class="start-sub">نظرية التبادل الاجتماعي + نظرية الصراع الاجتماعي<br>كل سؤال، جوجيتك معك خطوة بخطوة 💕</p>
+    <div class="info-chips">
+      <span class="chip">📚 41 سؤال اختيار من متعدد</span>
+      <span class="chip">💡 شرح لكل إجابة</span>
+      <span class="chip">🏆 مراجعة كاملة بالنهاية</span>
+    </div>
+    <button id="start-btn" class="btn">يلا نبدأ يا شطورة! 💗</button>
+    <p class="start-note">إجابة صحيحة = جوجيتك فخور فيك 💖<br>إجابة خاطئة = جوجيتك واقف معك، وبنعرف الصح ليش 🌷</p>
+  </section>
+
+  <!-- ===== شاشة الاختبار ===== -->
+  <section id="quiz-screen" class="card" hidden>
+    <div class="quiz-top">
+      <span id="sec-badge" class="badge">📚 نظرية التبادل الاجتماعي</span>
+      <span id="qnum-label" class="qnum">السؤال 1 / 41</span>
+    </div>
+    <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+    <div id="q-card">
+      <div id="q-text"></div>
+      <div id="options"></div>
+      <div id="feedback" hidden>
+        <p id="fb-msg" class="fb-msg"></p>
+        <div id="fb-why" class="fb-why"></div>
+        <button id="next-btn" class="btn">السؤال التالي ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== شاشة النتيجة + المراجعة الكاملة ===== -->
+  <section id="end-screen" hidden>
+    <div class="card anim-up">
+      <h2 class="end-title">خلصت الاختبار يا HAYA! 🎉</h2>
+      <div class="ring-wrap">
+        <div class="ring"><div class="ring-inner">
+          <div id="final-num" class="num">0</div>
+          <div id="final-pct" class="pct">0%</div>
+        </div></div>
+      </div>
+      <p id="score-line" class="score-line"></p>
+      <p id="rate-msg" class="rate-msg"></p>
+      <div class="end-btns">
+        <button id="review-btn" class="btn">📖 المراجعة الكاملة للمعلومات</button>
+        <button id="restart-btn" class="btn btn-soft">🔄 إعادة الاختبار</button>
+      </div>
+    </div>
+
+    <h3 id="full-review" class="rev-title">كامل المعلومات يا حياة 💗<small>اضغطي على أي قسم لقراءته وترسيخ المعلومة</small></h3>
+
+    <!-- المراجعة 1 -->
+    <div class="rev-item">
+      <button class="rev-head"><span>🌸 نظرية التبادل الاجتماعي: النشأة والجوهر</span><span class="arrow">▼</span></button>
+      <div class="rev-body"><div class="rev-body-inner">
+        <ul>
+          <li>ظهرت النظرية في <b class="hl">نهاية الخمسينيات وبداية الستينيات</b> من القرن العشرين، كرد فعل على <b class="hl">إخفاق النظريات الوظيفية والبنيوية والبنيوية الوظيفية</b> في تفسير البناء الاجتماعي الكلي.</li>
+          <li>ركزت النظريات السابقة على العلاقات الوظيفية بين العناصر، بينما أقامت نظرية التبادل العلاقة بين عناصر النظام الاجتماعي على <b class="hl">أسس تفاعلية تبادلية</b>.</li>
+          <li>تهتم بتفسير الفعل الاجتماعي من خلال <b class="hl">سعي الأفراد بفاعلية لتحقيق مصالحهم</b>، والآلية التي يفهمون بها تلك المصالح وكيفية تبادلها.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <!-- المراجعة 2 -->
+    <div class="rev-item">
+      <button class="rev-head"><span>🌱 الجذور الفكرية للنظرية</span><span class="arrow">▼</span></button>
+      <div class="rev-body"><div class="rev-body-inner">
+        <span class="sub">1) الاقتصاد الكلاسيكي</span>
+        <ul>
+          <li>مبدأ <b class="hl">المنفعة</b> (آدم سميث وديفيد ريكاردو): يبحث الإنسان عن زيادة منافعه المادية بأقل كلفة.</li>
+          <li>النظرية التبادلية وسّعت مفهوم التبادل ليشمل <b class="hl">المادي والرمزي غير المادي</b> معاً.</li>
+        </ul>
+        <span class="sub">2) الأنثروبولوجيا الوظيفية</span>
+        <ul>
+          <li><b class="hl">فريزر:</b> تبادل النساء في المجتمع الأسترالي الأصلي.</li>
+          <li><b class="hl">مالينوفسكي:</b> نظام الكولا في جزر تروبرياند — تبادل رمزي نفسي-اجتماعي دون ربح/خسارة مادية.</li>
+          <li><b class="hl">ليفي ستروس:</b> التبادل يخضع للقواعد الاجتماعية ويهدف إلى الاحترام والمكانة والنفوذ.</li>
+        </ul>
+        <span class="sub">3) علم النفس السلوكي (سكينر خاصة)</span>
+        <ul>
+          <li>الكائنات تسعى لأقصى مكافأة وأقل عقاب، تكرر السلوك المكافأ، وتتأثر بالمثيرات المرتبطة بالمكافآت السابقة.</li>
+          <li>هذه الأفكار تلتقي مع فرضيات <b class="hl">هومانز</b>.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <!-- المراجعة 3 -->
+    <div class="rev-item">
+      <button class="rev-head"><span>💎 المفاهيم والمبادئ الأساسية</span><span class="arrow">▼</span></button>
+      <div class="rev-body"><div class="rev-body-inner">
+        <span class="sub">المفاهيم الأساسية</span>
+        <ul>
+          <li><b class="hl">السلوك الإنساني:</b> نشاط + تفاعل + عاطفة، ويختلف عن الحيواني بوجود الإرث الاجتماعي والثقافة.</li>
+          <li><b class="hl">التبادل:</b> تقديم نشاط مقابل نشاط سابق.</li>
+          <li>المنفعة، الكلفة الاجتماعية، المكافآت الاجتماعية، المصالح، المنافسة، الاستثمار الاجتماعي.</li>
+          <li><b class="hl">عند هومانز:</b> تكلفة السلوك = المكافآت المفقودة عند الامتناع عن أفعال بديلة؛ المنفعة = أكبر عدد من المكافآت مقابل التكاليف المتكبدة.</li>
+        </ul>
+        <span class="sub">المبادئ الأساسية</span>
+        <ul>
+          <li>الحياة الاجتماعية عملية تبادل بين أشخاص أو جماعات أو مجتمعات.</li>
+          <li>العطاء واجبات، والأخذ حقوق.</li>
+          <li>استمرار العلاقات يتطلب توازن الحقوق والواجبات.</li>
+          <li>اختلال التوازن يحول العلاقات إلى هامشية.</li>
+          <li>يمكن تحويل الحقوق والواجبات إلى بيانات كمية.</li>
+          <li>تكرار الحقوق يقلل أهميتها.</li>
+          <li>التوازن يشمل المجالات المادية والمعنوية والقيمية.</li>
+          <li>القوانين تنطبق على الأفراد والجماعات والمؤسسات والمجتمعات.</li>
+          <li>النظرية تعاليم مبدئية وليست قوانين شمولية.</li>
+          <li>اختلال التوازن قد يقوي العلاقة (الطرف الذي يعطي أكثر يجعل الطرف الآخر يشعر بالمسؤولية — حسب بلاو).</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <!-- المراجعة 4 -->
+    <div class="rev-item">
+      <button class="rev-head"><span>🧠 الأسس التنظيرية</span><span class="arrow">▼</span></button>
+      <div class="rev-body"><div class="rev-body-inner">
+        <ul>
+          <li>البشر يتجنبون السلوك المكلف ويتأسس التبادل على حساب التكلفة والعائد.</li>
+          <li>السلوك يتم عبر المقارنة بين البدائل.</li>
+          <li>التبادل لا يقتصر على الاقتصادي بل يشمل النفسي والاجتماعي (التبادلية المعممة).</li>
+          <li>الكلفة الاجتماعية تعني الالتزام بالقيم والأعراف.</li>
+          <li>ما هو مكلف/نافع لفرد قد لا يكون كذلك لآخر.</li>
+        </ul>
+        <div class="mini-card"><b class="hl">تطبيق على الطلاق:</b> يستمر الزواج ما دامت المنفعة أكبر؛ والانفصال يحدث عند ظهور بدائل أفضل.</div>
+      </div></div>
+    </div>
+
+    <!-- المراجعة 5 -->
+    <div class="rev-item">
+      <button class="rev-head"><span>👑 جورج هومانز (1910 – 1989)</span><span class="arrow">▼</span></button>
+      <div class="rev-body"><div class="rev-body-inner">
+        <ul>
+          <li>ركّز على <b class="hl">السلوك التفاعلي الأولي والجماعات الصغيرة</b>، ورفض البنى الواسعة والوعي.</li>
+          <li>السلوك يُفسر بأنماط التعزيز (تاريخ المكافآت والتكاليف).</li>
+        </ul>
+        <span class="sub">فرضياته الست</span>
+        <ul>
+          <li><b class="hl">فرضية النجاح (التعاقب):</b> كلما كوفئ الشخص على فعل ازداد تكراره (تتأثر بالمدة الفاصلة وانتظام المكافآت).</li>
+          <li><b class="hl">فرضية المثير:</b> المثير المرتبط بمكافأة سابقة يدفع لتكرار الفعل المشابه.</li>
+          <li><b class="hl">فرضية القيمة:</b> كلما زادت قيمة الفعل زادت احتمالية القيام به.</li>
+          <li><b class="hl">فرضية الحرمان-الإشباع:</b> كلما زادت المنافع زادت احتمالية الفعل.</li>
+          <li><b class="hl">فرضية العدوان-القبول:</b> عدم تلقي المكافأة المتوقعة يولد غضباً وعدواناً؛ وتلقيها يولد سروراً وقبولاً.</li>
+          <li><b class="hl">فرضية العقلانية:</b> يختار الشخص الفعل الذي تكون نتيجته × احتمالية الحصول عليها أكبر.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <!-- المراجعة 6 -->
+    <div class="rev-item">
+      <button class="rev-head"><span>🏛️ بيتر بلاو (1918 – 2002)</span><span class="arrow">▼</span></button>
+      <div class="rev-body"><div class="rev-body-inner">
+        <ul>
+          <li>اهتم بـ<b class="hl">البناء الاجتماعي والمؤسسات</b> أكثر من الجماعات الصغيرة.</li>
+          <li>التبادل مبدأ الطبيعة البشرية، يؤدي إلى استقرار البناء وتكامله عبر <b class="hl">الثقة والتفاضل وتطوير القيم</b>، كما يؤدي إلى التغير.</li>
+          <li>ربط المستوى الأصغر (العلاقات الفردية) بالأكبر (الجماعات والتنظيمات والمجتمع).</li>
+          <li>الأشخاص ينجذبون للمجموعات التي تقدم مكافآت أكبر، ويقدمون مكافآت لنيل القبول.</li>
+          <li><b class="hl">مفهوم القوة مركزي:</b> انعدام تكافؤ التبادل يخلق اختلاف قوة؛ والقوة ليست فيزيقية بل فرض جزاءات سلبية أو الخوف منها.</li>
+          <li>من يسيطر على خدمات يحتاجها الآخرون يفرض الخضوع، ويمكن استخدامها في الاستغلال.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <!-- المراجعة 7 -->
+    <div class="rev-item">
+      <button class="rev-head"><span>⚠️ نقد نظرية التبادل الاجتماعي</span><span class="arrow">▼</span></button>
+      <div class="rev-body"><div class="rev-body-inner">
+        <ul>
+          <li>فسرت التناقض والتماسك من <b class="hl">زاوية المنفعة فقط</b>، وأهملت المشاركة الوجدانية والعقائدية والقومية.</li>
+          <li>أهملت المجتمعات <b class="hl">الزراعية والتقليدية والاشتراكية والدينية</b>.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <!-- المراجعة 8 -->
+    <div class="rev-item">
+      <button class="rev-head"><span>🔥 نظرية الصراع الاجتماعي: مقدمة وماركس وإنجلز</span><span class="arrow">▼</span></button>
+      <div class="rev-body"><div class="rev-body-inner">
+        <span class="sub">المقدمة العامة</span>
+        <ul>
+          <li>المفكرون الإنسانيون يؤكدون حركة الكون الدائمة: اتجاهات محافظة (وظيفية وبنيوية وظيفية تؤكد التوازن وترفض الصراع كمحرك) واتجاهات صراعية تؤكد الصراع بأشكال متعددة.</li>
+          <li><b class="hl">الوحدات المتصارعة:</b> أفراد عند زيمل، جماعات صغيرة عند كوسر، طبقات عند ماركس وإنجلز، تنظيمات رسمية عند داهرندورف، حضارات عند توينبي.</li>
+          <li>ظهرت نظريات الصراع بعد إخفاق الوظيفية في اعتبار الصراع حادثاً مؤقتاً.</li>
+        </ul>
+        <span class="sub">كارل ماركس (1818-1883) وفريدريك إنجلز (1820-1895) — صراع الطبقات</span>
+        <ul>
+          <li>الصراع هو <b class="hl">القانون الذي سارت عليه المدنية</b>، والعامل الأساس في حركة التاريخ.</li>
+          <li><b class="hl">المقدمة:</b> ضرورة إنتاج وسائل العيش (العمل التاريخي الأول)، ثم ظهور حاجات جديدة وتكاثر يؤدي إلى علاقات اجتماعية.</li>
+          <li>الصراع يبدأ مع <b class="hl">تقسيم العمل (مادي/ذهني)</b> الذي يخلق توزيعاً غير عادل لوسائل الإنتاج، فينقسم المجتمع إلى طبقة مالكة مسيطرة وطبقة محرومة، وينتج <b class="hl">اغتراب</b> الطبقة المحرومة.</li>
+          <li>تطور قوى الإنتاج يسبق العلاقات الاجتماعية، فيدخلان في صراع يدفع إلى التغيير (<b class="hl">ضرورة تاريخية</b>).</li>
+          <li>يمتد الصراع من البنية التحتية الاقتصادية إلى البنية الفوقية (أفكار الطبقة السائدة تُقدم كمصلحة عامة).</li>
+          <li><b class="hl">الحل النهائي:</b> المرحلة الشيوعية بإلغاء الطبقات عبر الطبقة العاملة الثورية.</li>
+        </ul>
+        <div class="mini-card"><b class="hl">النقد:</b> انتُقدت كأنها انعكاس اقتصادي فقط، رغم تأكيدها دور البنية الفوقية والوعي؛ ولم تفصل درجات شدة الصراع واكتفت بالعنف/الثورة، ولم تحدد أسس النظام الشيوعي بدقة.</div>
+      </div></div>
+    </div>
+
+    <!-- المراجعة 9 -->
+    <div class="rev-item">
+      <button class="rev-head"><span>👥 جورج زيمل (1858 – 1918) — صراع الجماعات الصغيرة</span><span class="arrow">▼</span></button>
+      <div class="rev-body"><div class="rev-body-inner">
+        <ul>
+          <li>ينتقل إلى حدود أضيق: أفراد وجماعات صغيرة ذات أهداف ومصالح خاصة.</li>
+          <li><b class="hl">المجتمع = جملة العلاقات القائمة على التفاعل الفكري المتبادل</b>، وعلم الاجتماع يصف أشكال التفاعلات.</li>
+          <li>الحياة مزيج انسجام وصراع (حب وكره)، ولا توجد جماعة منسجمة مطلقاً.</li>
+          <li><b class="hl">مصادر الصراع:</b> بيولوجي (غريزتا الحب والكره) ونفسي (العاطفة والوجدان) ← تضامن مع المماثلين وصراع مع المختلفين.</li>
+          <li>العلاقة الصراعية <b class="hl">ثنائية (فرد/مجتمع)</b> وليست خضوعاً وسيطرة فقط.</li>
+          <li><b class="hl">شدة الصراع</b> تتأثر بالعاطفة (محبة سابقة داخل الجماعة أو كره/غيرة/حسد) والمصالح (الذاتية تزيد العنف، والمشتركة تقلله عند تقارب الجماعات).</li>
+          <li>الصراع <b class="hl">تغيير تدرجي وليس جذرياً</b> (في المجتمعات المتطورة التي تضع معايير تنظيمه).</li>
+          <li><b class="hl">النتائج الإيجابية:</b> يزيد تماسك الجماعة (بشروط: صغر الحجم، قلة التمثيل داخل المجتمع، تكرار الصراع).</li>
+          <li>تكرار الصراع المتقطع ينفّس العدوانية ويمكن من وضع معايير؛ والجماعات الخارجية قد تتدخل لإنهاء الصراع مؤقتاً.</li>
+        </ul>
+        <div class="mini-card"><b class="hl">نقد (لوكاتش):</b> تأثر بالبيولوجي، وجرّد الإنسان من القدرات العقلية، واكتفى بالوصف دون تحليل عميق، وقوانينه ثابتة تتجاهل الخصوصية التاريخية.</div>
+      </div></div>
+    </div>
+
+    <!-- المراجعة 10 -->
+    <div class="rev-item">
+      <button class="rev-head"><span>⚖️ لويس كوسر (1913 – 2003) — صراع الوحدات الاجتماعية</span><span class="arrow">▼</span></button>
+      <div class="rev-body"><div class="rev-body-inner">
+        <ul>
+          <li>وظيفي يرى المجتمع نظاماً من أنساق مترابطة، لكنه يؤكد الجانب الصراعي: اختلاف الأهداف والمصالح يخل بالتوازن ويفجر صراعات تعيد التكامل مؤقتاً وتزيد مرونة البناء.</li>
+          <li>الصراع <b class="hl">قوة خالقة واستثناء من قاعدة التوازن</b>.</li>
+          <li><b class="hl">البنى المغلقة/الصلبة:</b> علاقات أولية (دم، رحم، صداقات)، ذوبان الفرد، سيطرة العواطف ← صراع أشد.</li>
+          <li><b class="hl">البنى المفتوحة/المرنة:</b> علاقات ثانوية رسمية، انتماء اختياري متعدد ← عواطف أضعف وصراع أقل حدة.</li>
+          <li><b class="hl">أسباب الصراع:</b> سوء توزيع السلطة والنفوذ (الموارد)؛ <b class="hl">المفجرات:</b> تساؤل المحرومين عن مشروعية التوزيع؛ <b class="hl">مسببات مساعدة:</b> قلة قنوات تصريف الضيم وغياب الحراك الاجتماعي.</li>
+          <li>تأثر بزيمل في شدة الصراع (دور العاطفة + المصالح) والنتائج الإيجابية.</li>
+          <li>في <b class="hl">النظام الصارم:</b> العواطف والمصالح الذاتية تزيد الشدة والعنف، وتراكم المشكلات يؤدي إلى الانهيار.</li>
+          <li>في <b class="hl">النظام المرن:</b> العلاقات الثانوية تمتص الصراع وتقلل شدته.</li>
+          <li><b class="hl">المصالح الموضوعية</b> (مصلحة الوحدة) تدفع للمساومة وتخفف العنف؛ <b class="hl">الذاتية</b> تزيده خاصة مع صراعات سابقة وارتباط أيديولوجي وقيم عاطفية.</li>
+          <li><b class="hl">نتائج الصراع:</b> في الصلب يزيد التضامن الداخلي والمركزية (قد تصل إلى الاستبداد)؛ في المرن يساعد على التكيف والائتلاف والتكامل ويحافظ على النظام.</li>
+          <li>ليس كل صراع إيجابياً؛ يعتمد على نوع البنية والمواضيع.</li>
+          <li><b class="hl">عمر الصراع</b> متغير مستقل يتأثر بطغيان المصالح الذاتية والعواطف وتصلب النظام ووضوح الأهداف؛ ويُقلّصه: أهداف محددة، معوقات، ودور القادة (إدراك الخسائر، تكافؤ القوى، وضوح المؤشرات، القدرة على إقناع الأتباع).</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <p class="footer">أنجزتِ بنجاح يا حياة 💗 — جوجيتك فخور فيك دايماً<br>ذاكرتي المعلومات من هذا الموقع، خذي وقتك بمراجعتها 💕</p>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+var correctMessages = [
+  "إجابة صحيحة! جوجيتك فخور فيك! 💖",
+  "برافو يا شطورة! جوجيتك يحبك كتير 🌸",
+  "ما شاء الله! جوجيتك يبوس راسك! 😘",
+  "هيك بنحب! جوجيتك واقف يصفق لك 👏",
+  "أحسنت يا حياة! جوجيتك شايلك في عيونه ✨",
+  "إجابة ذهبية! جوجيتك واثق فيك مليون بالمية 💗",
+  "تمام هيك! جوجيتك فخور فيك حقيقة 🎀",
+  "قوية منك! استمري هيك وجوجيتك وراك 💕"
+];
+var wrongMessages = [
+  "ما في مشكلة! الغلط طبيعي... جوجيتك واقف معك خطوة بخطوة 💗",
+  "لا تشيلي هم يا قمر! شوفي الإجابة الصح وليه، جوجيتك متأكد إنك رح تضبطها 🌸",
+  "الغلط بداية التعلم! جوجيتك هنا جنبك وقلبه معك، رح تنجحي 💕",
+  "خلينا نفهمها سوا... المرة الجاية رح تكون إجابتك صح، جوجيتك واثق 💗",
+  "قوية! المحاولة نفسها انجاز، جوجيتك فخور بشجاعتك وواقف وراك 🌷",
+  "رح نتعلم منها ونكمل! جوجيتك واقف معك للنهاية، أنتِ قادرة ✨",
+  "خليها دروسنا سوا! المعلومة صارت الك بعد اليوم، جوجيتك يحبك 💖"
+];
+
+var questions = [
+  {sec:"التبادل", q:"متى ظهرت نظرية التبادل الاجتماعي؟", opts:[
+    {t:"نهاية الخمسينيات وبداية الستينيات من القرن العشرين", c:true},
+    {t:"منتصف الثمانينيات من القرن العشرين", c:false},
+    {t:"بداية القرن التاسع عشر", c:false},
+    {t:"ثلاثينيات القرن العشرين", c:false}],
+   why:"ظهرت في نهاية الخمسينيات وبداية الستينيات كرد فعل على إخفاق النظريات الوظيفية والبنيوية والبنيوية الوظيفية في تفسير البناء الاجتماعي الكلي."},
+
+  {sec:"التبادل", q:"على أي أساس أقامت نظرية التبادل العلاقة بين عناصر النظام الاجتماعي بدلاً من العلاقات الوظيفية؟", opts:[
+    {t:"أسس تفاعلية تبادلية", c:true},
+    {t:"أسس سلطوية هرمية", c:false},
+    {t:"أسس دينية عقائدية", c:false},
+    {t:"أسس جينية بيولوجية", c:false}],
+   why:"أقامت نظرية التبادل العلاقة بين عناصر النظام الاجتماعي على أسس تفاعلية تبادلية، وتفسر الفعل الاجتماعي من خلال سعي الأفراد بفاعلية لتحقيق مصالحهم."},
+
+  {sec:"التبادل", q:"مبدأ المنفعة في الاقتصاد الكلاسيكي (آدم سميث وديفيد ريكاردو) يعني أن الإنسان…", opts:[
+    {t:"يبحث عن زيادة منافعه المادية بأقل كلفة", c:true},
+    {t:"يتخلى عن منافعه المادية", c:false},
+    {t:"يقدم المصلحة الجماعية قبل الفردية", c:false},
+    {t:"يهتم بالمنفعة الروحية فقط", c:false}],
+   why:"يقوم على مبدأ أن الإنسان يبحث عن زيادة منافعه المادية بأقل كلفة، لكن النظرية التبادلية وسّعت مفهوم التبادل ليشمل المادي والرمزي غير المادي معاً."},
+
+  {sec:"التبادل", q:"ماذا تمثّل دراسة مالينوفسكي لنظام الكولا في جزر تروبرياند؟", opts:[
+    {t:"تبادلاً رمزياً نفسياً-اجتماعياً دون ربح أو خسارة مادية", c:true},
+    {t:"تبادلاً تجارياً ربحياً بحتاً", c:false},
+    {t:"تبادل النساء بين القبائل", c:false},
+    {t:"تبادل السلع الزراعية فقط", c:false}],
+   why:"نظام الكولا مثال على التبادل الرمزي النفسي-الاجتماعي الذي لا يتضمن ربحاً أو خسارة مادية."},
+
+  {sec:"التبادل", q:"وفقاً لليفي ستروس، يخضع التبادل للقواعد الاجتماعية ويهدف إلى…", opts:[
+    {t:"الاحترام والمكانة والنفوذ", c:true},
+    {t:"الربح المادي الأقصى", c:false},
+    {t:"تحقيق الذات الفردية فقط", c:false},
+    {t:"كسب المنافسة الاقتصادية", c:false}],
+   why:"ليفي ستروس رأى أن التبادل يخضع للقواعد الاجتماعية ويهدف إلى الاحترام والمكانة والنفوذ."},
+
+  {sec:"التبادل", q:"دراسات فريزر في الأنثروبولوجيا الوظيفية اهتمت بـ…", opts:[
+    {t:"تبادل النساء في المجتمع الأسترالي الأصلي", c:true},
+    {t:"نظام الكولا في جزر تروبرياند", c:false},
+    {t:"السوق الحرة", c:false},
+    {t:"تقسيم العمل الصناعي", c:false}],
+   why:"درس فريزر تبادل النساء في المجتمع الأسترالي الأصلي، وهو أحد جذور فكرة التبادل الأنثروبولوجية."},
+
+  {sec:"التبادل", q:"من علم النفس السلوكي (سكينر خاصة) نستمد فكرة أن الكائنات…", opts:[
+    {t:"تسعى لأقصى مكافأة وأقل عقاب وتكرر السلوك المكافأ", c:true},
+    {t:"تتأثر بالوراثة فقط", c:false},
+    {t:"تتجنب كل أشكال التفاعل", c:false},
+    {t:"تتصرف بشكل عشوائي", c:false}],
+   why:"علم النفس السلوكي يؤكد أن الكائنات تسعى لأقصى مكافأة وأقل عقاب، وتكرر السلوك المكافأ، وتتأثر بالمثيرات المرتبطة بالمكافآت السابقة، وهذا يلتقي مع فرضيات هومانز."},
+
+  {sec:"التبادل", q:"السلوك الإنساني وفق النظرية يتكون من…", opts:[
+    {t:"نشاط + تفاعل + عاطفة", c:true},
+    {t:"نشاط + رغبة + قوة", c:false},
+    {t:"تفكير + منطق + خبرة", c:false},
+    {t:"عاطفة + رغبة + سلطة", c:false}],
+   why:"السلوك الإنساني = نشاط + تفاعل + عاطفة، ويختلف عن السلوك الحيواني بوجود الإرث الاجتماعي والثقافة."},
+
+  {sec:"التبادل", q:"عند هومانز، تكلفة السلوك هي…", opts:[
+    {t:"المكافآت المفقودة عند الامتناع عن أفعال بديلة", c:true},
+    {t:"المال المدفوع مقابل السلوك", c:false},
+    {t:"الوقت المستغرق في السلوك فقط", c:false},
+    {t:"الجهد البدني المبذول", c:false}],
+   why:"تكلفة السلوك عند هومانز = المكافآت المفقودة عند الامتناع عن أفعال بديلة، والمنفعة = أكبر عدد من المكافآت مقابل التكاليف المتكبدة."},
+
+  {sec:"التبادل", q:"وفق المبادئ الأساسية للنظرية، اختلال توازن الحقوق والواجبات يؤدي إلى…", opts:[
+    {t:"تحول العلاقات إلى هامشية", c:true},
+    {t:"تقوية العلاقة في كل الحالات", c:false},
+    {t:"انتهاء الصداقة فوراً", c:false},
+    {t:"ظهور علاقات جديدة تلقائياً", c:false}],
+   why:"استمرار العلاقات يتطلب توازن الحقوق والواجبات، واختلال التوازن يحول العلاقات إلى هامشية."},
+
+  {sec:"التبادل", q:"من المبادئ الأساسية: تكرار الحقوق في العلاقة يؤدي إلى…", opts:[
+    {t:"تقليل أهميتها", c:true},
+    {t:"زيادة قيمتها", c:false},
+    {t:"تحويلها إلى واجبات", c:false},
+    {t:"جعلها أكثر تكلفة", c:false}],
+   why:"من المبادئ الأساسية للنظرية: تكرار الحقوق يقلل أهميتها."},
+
+  {sec:"التبادل", q:"حسب بلاو، اختلال التوازن قد يقوي العلاقة لأن…", opts:[
+    {t:"الطرف الذي يعطي أكثر يجعل الطرف الآخر يشعر بالمسؤولية", c:true},
+    {t:"الطرف المهمل يصبح مسيطراً", c:false},
+    {t:"العاطفة تزداد تلقائياً", c:false},
+    {t:"الطرفان يتنافسان على العطاء", c:false}],
+   why:"اختلال التوازن قد يقوي العلاقة؛ فالطرف الذي يعطي أكثر يجعل الطرف الآخر يشعر بالمسؤولية (حسب بلاو)."},
+
+  {sec:"التبادل", q:"من الأسس التنظيرية للنظرية: البشر…", opts:[
+    {t:"يتجنبون السلوك المكلف ويحسبون التكلفة والعائد", c:true},
+    {t:"يسعون للسلوك المكلف دائماً", c:false},
+    {t:"يتجاهلون حساب العوائد", c:false},
+    {t:"يعتمدون على الصدفة", c:false}],
+   why:"يتجنب البشر السلوك المكلف، ويتأسس التبادل على حساب التكلفة والعائد، ويتم السلوك عبر المقارنة بين البدائل."},
+
+  {sec:"التبادل", q:"تطبيقاً على الطلاق: تستمر العلاقة الزوجية ما دامت…", opts:[
+    {t:"المنفعة أكبر ولا توجد بدائل أفضل", c:true},
+    {t:"العاطفة موجودة فقط مهما كانت البدائل", c:false},
+    {t:"العائلة تتدخل باستمرار", c:false},
+    {t:"لا توجد خلافات إطلاقاً", c:false}],
+   why:"يستمر الزواج ما دامت المنفعة أكبر، والانفصال يحدث عند ظهور بدائل أفضل."},
+
+  {sec:"التبادل", q:"ركّز جورج هومانز في دراساته على…", opts:[
+    {t:"السلوك التفاعلي الأولي والجماعات الصغيرة", c:true},
+    {t:"البنى الواسعة والوعي", c:false},
+    {t:"المؤسسات الكبرى", c:false},
+    {t:"دراسة الحضارات", c:false}],
+   why:"ركّز هومانز على السلوك التفاعلي الأولي والجماعات الصغيرة، ورفض البنى الواسعة والوعي، وفسر السلوك بأنماط التعزيز."},
+
+  {sec:"التبادل", q:"فرضية النجاح (التعاقب) عند هومانز تعني: كلما كوفئ الشخص على فعل…", opts:[
+    {t:"ازداد تكراره", c:true},
+    {t:"قلّ تكراره", c:false},
+    {t:"لم يتغير تكراره", c:false},
+    {t:"تحول إلى عادة سيئة", c:false}],
+   why:"فرضية النجاح (التعاقب): كلما كوفئ الشخص على فعل ازداد تكراره، وتتأثر بالمدة الفاصلة وانتظام المكافآت."},
+
+  {sec:"التبادل", q:"فرضية المثير عند هومانز تعني أن المثير المرتبط بمكافأة سابقة…", opts:[
+    {t:"يدفع لتكرار الفعل المشابه", c:true},
+    {t:"يوقف السلوك", c:false},
+    {t:"يقلل قيمة المكافأة", c:false},
+    {t:"يزيد تكلفة السلوك", c:false}],
+   why:"المثير المرتبط بمكافأة سابقة يدفع الفرد لتكرار الفعل المشابه."},
+
+  {sec:"التبادل", q:"فرضية العدوان-القبول عند هومانز تقول: عدم تلقي المكافأة المتوقعة…", opts:[
+    {t:"يولد غضباً وعدواناً", c:true},
+    {t:"يولد سروراً وقبولاً", c:false},
+    {t:"يدفع للانسحاب من المجتمع", c:false},
+    {t:"ليس له أي تأثير", c:false}],
+   why:"عدم تلقي المكافأة المتوقعة يولد غضباً وعدواناً، بينما تلقيها يولد سروراً وقبولاً."},
+
+  {sec:"التبادل", q:"فرضية العقلانية عند هومانز: يختار الشخص الفعل الذي تكون…", opts:[
+    {t:"نتيجته × احتمالية الحصول عليها أكبر", c:true},
+    {t:"تكلفته أقل دائماً", c:false},
+    {t:"سرعته أسرع", c:false},
+    {t:"شعبيته أوسع", c:false}],
+   why:"فرضية العقلانية: يختار الشخص الفعل الذي تكون نتيجته مضروبة في احتمالية الحصول عليها أكبر."},
+
+  {sec:"التبادل", q:"اهتم بيتر بلاو بـ…", opts:[
+    {t:"البناء الاجتماعي والمؤسسات أكثر من الجماعات الصغيرة", c:true},
+    {t:"الجماعات الصغيرة فقط", c:false},
+    {t:"السلوك الحيواني", c:false},
+    {t:"التفاعل الأولي البسيط", c:false}],
+   why:"اهتم بلاو بالبناء الاجتماعي والمؤسسات أكثر من الجماعات الصغيرة، وربط المستوى الأصغر (العلاقات الفردية) بالأكبر (الجماعات والتنظيمات والمجتمع)."},
+
+  {sec:"التبادل", q:"وفق بلاو، انعدام تكافؤ التبادل يخلق…", opts:[
+    {t:"اختلاف قوة", c:true},
+    {t:"مساواة مطلقة", c:false},
+    {t:"صداقات جديدة", c:false},
+    {t:"صراعاً دائمياً حتمياً", c:false}],
+   why:"انعدام تكافؤ التبادل يخلق اختلاف قوة؛ والقوة ليست فيزيقية بل فرض جزاءات سلبية أو الخوف منها، ومن يسيطر على خدمات يحتاجها الآخرون يفرض الخضوع."},
+
+  {sec:"التبادل", q:"من أبرز انتقادات نظرية التبادل الاجتماعي أنها…", opts:[
+    {t:"فسرت التناقض والتماسك من زاوية المنفعة فقط وأهملت المشاركة الوجدانية والعقائدية والقومية", c:true},
+    {t:"أهملت الجانب المادي والرمزي", c:false},
+    {t:"لم تفسر سلوك الأفراد", c:false},
+    {t:"ركزت كثيراً على المجتمعات الزراعية", c:false}],
+   why:"نُقدت النظرية بأنها فسرت التناقض والتماسك من زاوية المنفعة فقط، وأهملت المشاركة الوجدانية والعقائدية والقومية، وأهملت المجتمعات الزراعية والتقليدية والاشتراكية والدينية."},
+
+  {sec:"الصراع", q:"تختلف الوحدات المتصارعة حسب كل مفكر؛ عند زيمل تكون…", opts:[
+    {t:"أفراد", c:true},
+    {t:"طبقات", c:false},
+    {t:"حضارات", c:false},
+    {t:"تنظيمات رسمية", c:false}],
+   why:"الوحدات المتصارعة: أفراد عند زيمل، جماعات صغيرة عند كوسر، طبقات عند ماركس وإنجلز، تنظيمات رسمية عند داهرندورف، حضارات عند توينبي."},
+
+  {sec:"الصراع", q:"عند ماركس وإنجلز، الصراع هو…", opts:[
+    {t:"القانون الذي سارت عليه المدنية والعامل الأساس في حركة التاريخ", c:true},
+    {t:"حادث مؤقت نادر", c:false},
+    {t:"نتيجة الصدفة", c:false},
+    {t:"ظاهرة اقتصادية عابرة فقط", c:false}],
+   why:"الصراع عند ماركس وإنجلز هو القانون الذي سارت عليه المدنية، والعامل الأساس في حركة التاريخ."},
+
+  {sec:"الصراع", q:"يبدأ الصراع عند ماركس مع…", opts:[
+    {t:"تقسيم العمل (مادي/ذهني) الذي يخلق توزيعاً غير عادل لوسائل الإنتاج", c:true},
+    {t:"اكتشاف النار", c:false},
+    {t:"ظهور المدن", c:false},
+    {t:"اختراع الكتابة", c:false}],
+   why:"يبدأ الصراع مع تقسيم العمل (مادي/ذهني) الذي يخلق توزيعاً غير عادل لوسائل الإنتاج، فينقسم المجتمع إلى طبقة مالكة مسيطرة وطبقة محرومة، وينتج اغتراب الطبقة المحرومة."},
+
+  {sec:"الصراع", q:"العلاقة بين قوى الإنتاج والعلاقات الاجتماعية عند ماركس: تطور قوى الإنتاج…", opts:[
+    {t:"يسبق العلاقات الاجتماعية فيدخلان في صراع يدفع إلى التغيير (ضرورة تاريخية)", c:true},
+    {t:"يتأخر عن العلاقات الاجتماعية", c:false},
+    {t:"مستقل تماماً عن العلاقات", c:false},
+    {t:"يلغي الحاجة للعلاقات الاجتماعية", c:false}],
+   why:"تطور قوى الإنتاج يسبق العلاقات الاجتماعية، فيدخلان في صراع يدفع إلى التغيير (ضرورة تاريخية)."},
+
+  {sec:"الصراع", q:"الحل النهائي عند ماركس هو…", opts:[
+    {t:"المرحلة الشيوعية بإلغاء الطبقات عبر الطبقة العاملة الثورية", c:true},
+    {t:"الإصلاح التدريجي للقوانين", c:false},
+    {t:"المصالحة بين الطبقتين", c:false},
+    {t:"العودة إلى النظام القبلي", c:false}],
+   why:"الحل النهائي في المرحلة الشيوعية بإلغاء الطبقات عبر الطبقة العاملة الثورية."},
+
+  {sec:"الصراع", q:"من انتقادات نظرية ماركس أنها…", opts:[
+    {t:"لم تفصل درجات شدة الصراع واكتفت بالعنف/الثورة، ولم تحدد أسس النظام الشيوعي بدقة", c:true},
+    {t:"بالغت في دور الفرد", c:false},
+    {t:"تجاهلت الاقتصاد", c:false},
+    {t:"أهملت الطبقة العاملة", c:false}],
+   why:"انتُقدت النظرية باعتبارها انعكاساً اقتصادياً فقط (رغم تأكيدها دور البنية الفوقية والوعي)، كما أنها لم تفصل درجات شدة الصراع واكتفت بالعنف/الثورة، ولم تحدد أسس النظام الشيوعي بدقة."},
+
+  {sec:"الصراع", q:"المجتمع عند زيمل هو…", opts:[
+    {t:"جملة العلاقات القائمة على التفاعل الفكري المتبادل", c:true},
+    {t:"جهاز دولة مركزي", c:false},
+    {t:"مجموعة طبقات متصارعة", c:false},
+    {t:"نتاج السلطة فقط", c:false}],
+   why:"المجتمع = جملة العلاقات القائمة على التفاعل الفكري المتبادل، وعلم الاجتماع يصف أشكال التفاعلات."},
+
+  {sec:"الصراع", q:"مصادر الصراع عند زيمل هي…", opts:[
+    {t:"بيولوجية (غريزتا الحب والكره) ونفسية (العاطفة والوجدان)", c:true},
+    {t:"اقتصادية فقط", c:false},
+    {t:"سياسية فقط", c:false},
+    {t:"دينية فقط", c:false}],
+   why:"المصادر بيولوجية (غريزتا الحب والكره) ونفسية (العاطفة والوجدان)، وهما يؤديان إلى تضامن مع المماثلين وصراع مع المختلفين."},
+
+  {sec:"الصراع", q:"عند زيمل، شدة الصراع تتأثر بـ…", opts:[
+    {t:"العاطفة والمصالح (الذاتية تزيد العنف والمشتركة تقلله)", c:true},
+    {t:"حجم الجيش", c:false},
+    {t:"الموقع الجغرافي", c:false},
+    {t:"عمر الأطراف", c:false}],
+   why:"شدة الصراع تتأثر بالعاطفة (محبة سابقة داخل الجماعة أو كره/غيرة/حسد) والمصالح (الذاتية تزيد العنف، والمشتركة تقلله عند تقارب الجماعات)."},
+
+  {sec:"الصراع", q:"الصراع عند زيمل في المجتمعات المتطورة التي تضع معايير لتنظيمه هو…", opts:[
+    {t:"تغيير تدرجي وليس جذرياً", c:true},
+    {t:"تغيير جذري فوري", c:false},
+    {t:"انهيار تام للنظام", c:false},
+    {t:"ثورة دائمة", c:false}],
+   why:"الصراع تغيير تدرجي وليس جذرياً في المجتمعات المتطورة التي تضع معايير تنظيمه."},
+
+  {sec:"الصراع", q:"من النتائج الإيجابية للصراع عند زيمل أنه يزيد تماسك الجماعة بشرط…", opts:[
+    {t:"صغر الحجم وقلة التمثيل داخل المجتمع وتكرار الصراع", c:true},
+    {t:"كبر الحجم وتعدد الأدوار", c:false},
+    {t:"غياب العاطفة", c:false},
+    {t:"تدخل الدولة", c:false}],
+   why:"الصراع يزيد تماسك الجماعة بشروط: صغر الحجم، قلة التمثيل داخل المجتمع، وتكرار الصراع؛ وتكرار الصراع المتقطع ينفّس العدوانية ويسمح بوضع معايير."},
+
+  {sec:"الصراع", q:"من نقد لوكاتش لنظرية زيمل…", opts:[
+    {t:"قوانينه ثابتة تتجاهل الخصوصية التاريخية", c:true},
+    {t:"إهماله للجماعات الصغيرة", c:false},
+    {t:"رفضه للصراع", c:false},
+    {t:"مبالغته في دور الاقتصاد", c:false}],
+   why:"نقد لوكاتش: تأثر زيمل بالبيولوجي، وجرّد الإنسان من القدرات العقلية، واكتفى بالوصف دون تحليل عميق، وقوانينه ثابتة تتجاهل الخصوصية التاريخية."},
+
+  {sec:"الصراع", q:"عند كوسر، الصراع هو…", opts:[
+    {t:"قوة خالقة واستثناء من قاعدة التوازن", c:true},
+    {t:"مرض اجتماعي يجب إزالته", c:false},
+    {t:"علامة انهيار نهائية", c:false},
+    {t:"حادث عشوائي", c:false}],
+   why:"يرى كوسر الصراع قوة خالقة واستثناءً من قاعدة التوازن؛ فاختلاف الأهداف والمصالح يخل بالتوازن ويفجر صراعات تعيد التكامل مؤقتاً وتزيد مرونة البناء وقدرته على التكيف."},
+
+  {sec:"الصراع", q:"في البنى المغلقة/الصلبة عند كوسر نجد…", opts:[
+    {t:"علاقات أولية (دم، رحم، صداقات) وذوبان الفرد وسيطرة العواطف ← صراع أشد", c:true},
+    {t:"علاقات ثانوية رسمية ← صراع أقل", c:false},
+    {t:"انتماء اختيارياً متعدداً", c:false},
+    {t:"عواطف أضعف", c:false}],
+   why:"البنى المغلقة/الصلبة: علاقات أولية (دم، رحم، صداقات)، ذوبان الفرد، وسيطرة العواطف ← صراع أشد. بينما المفتوحة/المرنة: علاقات ثانوية رسمية وانتماء اختياري متعدد ← عواطف أضعف وصراع أقل حدة."},
+
+  {sec:"الصراع", q:"من أسباب الصراع عند كوسر: سوء توزيع السلطة والنفوذ (الموارد)، والمفجرات هي…", opts:[
+    {t:"تساؤل المحرومين عن مشروعية التوزيع", c:true},
+    {t:"زيادة عدد السكان", c:false},
+    {t:"ظهور قادة جدد", c:false},
+    {t:"تغير المناخ", c:false}],
+   why:"المفجرات: تساؤل المحرومين عن مشروعية التوزيع؛ ومسببات مساعدة: قلة قنوات تصريف الضيم وغياب الحراك الاجتماعي."},
+
+  {sec:"الصراع", q:"في النظام الصارم عند كوسر، تراكم المشكلات يؤدي إلى…", opts:[
+    {t:"الانهيار", c:true},
+    {t:"مزيد من المرونة", c:false},
+    {t:"مفاوضات ناجحة", c:false},
+    {t:"توازن دائم", c:false}],
+   why:"في النظام الصارم: العواطف والمصالح الذاتية تزيد الشدة والعنف، وتراكم المشكلات يؤدي إلى الانهيار."},
+
+  {sec:"الصراع", q:"المصالح الموضوعية (مصلحة الوحدة) عند كوسر تدفع إلى…", opts:[
+    {t:"المساومة وتخفف العنف", c:true},
+    {t:"العنف المباشر", c:false},
+    {t:"الانهيار", c:false},
+    {t:"انقطاع العلاقات", c:false}],
+   why:"المصالح الموضوعية تدفع إلى المساومة وتخفف العنف؛ بينما الذاتية تزيده خاصة مع صراعات سابقة وارتباط أيديولوجي وقيم عاطفية."},
+
+  {sec:"الصراع", q:"من نتائج الصراع في البنى المرنة عند كوسر…", opts:[
+    {t:"يساعد على التكيف والائتلاف والتكامل ويحافظ على النظام", c:true},
+    {t:"يزيد المركزية حتى الاستبداد", c:false},
+    {t:"يدمر التضامن الداخلي", c:false},
+    {t:"يوقف الحراك الاجتماعي", c:false}],
+   why:"في البنى الصلبة: الصراع يزيد التضامن الداخلي والمركزية (قد تصل إلى الاستبداد)؛ وفي المرنة: يساعد على التكيف والائتلاف والتكامل ويحافظ على النظام."},
+
+  {sec:"الصراع", q:"مما يقلّص عمر الصراع عند كوسر (وهو متغير مستقل)…", opts:[
+    {t:"أهداف محددة ومعوقات ودور القادة (إدراك الخسائر، تكافؤ القوى، وضوح المؤشرات، القدرة على إقناع الأتباع)", c:true},
+    {t:"غموض الأهداف", c:false},
+    {t:"طغيان المصالح الذاتية", c:false},
+    {t:"تصلب النظام", c:false}],
+   why:"يقلّص عمر الصراع: أهداف محددة، معوقات، ودور القادة (إدراك الخسائر، تكافؤ القوى، وضوح المؤشرات، القدرة على إقناع الأتباع)؛ ويطيله: طغيان المصالح الذاتية والعواطف وتصلب النظام وعدم وضوح الأهداف."}
+];
+
+var index = 0, score = 0, locked = false;
+var $ = function(id){ return document.getElementById(id); };
+
+function show(id){
+  ["start-screen","quiz-screen","end-screen"].forEach(function(s){
+    $(s).hidden = (s !== id);
+  });
+}
+
+$("start-btn").onclick = function(){ startQuiz(); };
+
+function startQuiz(){
+  index = 0; score = 0; locked = false;
+  show("quiz-screen");
+  renderQuestion();
+}
+
+function shuffle(a){
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function renderQuestion(){
+  var q = questions[index];
+  locked = false;
+  $("qnum-label").textContent = "السؤال " + (index + 1) + " / " + questions.length;
+  $("bar-fill").style.width = ((index) / questions.length * 100) + "%";
+  $("sec-badge").textContent = (q.sec === "التبادل") ? "📚 نظرية التبادل الاجتماعي" : "🔥 نظرية الصراع الاجتماعي";
+  $("q-text").textContent = q.q;
+  $("feedback").hidden = true;
+
+  var optsBox = $("options");
+  optsBox.innerHTML = "";
+  var opts = shuffle(q.opts.slice());
+  var letters = ["أ","ب","ج","د"];
+  opts.forEach(function(o, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + letters[i] + '</span><span>' + o.t + '</span>';
+    b.addEventListener("click", function(){ answer(o.c, b, opts); });
+    optsBox.appendChild(b);
+  });
+}
+
+function answer(correct, btn, opts){
+  if (locked) return;
+  locked = true;
+  var fb = $("feedback");
+  var msgEl = $("fb-msg");
+  var whyEl = $("fb-why");
+  var all = optsBox().querySelectorAll(".opt");
+
+  all.forEach(function(b){
+    b.disabled = true;
+    var isTheBtn = (b === btn);
+    var idx = Array.prototype.indexOf.call(all, b);
+    var isCorrect = opts[idx].c;
+    if (isTheBtn && !isCorrect) b.classList.add("wrong");
+    if (isCorrect) b.classList.add("correct");
+    if (!isTheBtn && !isCorrect) b.classList.add("muted");
+  });
+
+  var q = questions[index];
+  if (correct){
+    score++;
+    fb.className = "feedback ok";
+    msgEl.className = "fb-msg ok";
+    msgEl.innerHTML = '💬 <span class="fb-gogitek">جوجيتك:</span> ' + pick(correctMessages);
+  } else {
+    fb.className = "feedback bad";
+    msgEl.className = "fb-msg bad";
+    msgEl.innerHTML = '💬 <span class="fb-gogitek">جوجيتك:</span> ' + pick(wrongMessages);
+  }
+  var correctText = q.opts.filter(function(o){ return o.c; })[0].t;
+  whyEl.innerHTML = '<span class="ans-line">✔ الإجابة الصحيحة: ' + correctText + '</span><b>لماذا؟</b> ' + q.why;
+  fb.hidden = false;
+
+  var nxt = $("next-btn");
+  nxt.innerHTML = (index + 1 < questions.length) ? 'السؤال التالي ←' : 'شوفي نتيجتك يا حياة 🎀';
+  nxt.className = "btn";
+  if (index + 1 === questions.length) nxt.classList.add("btn-final");
+  setTimeout(function(){ fb.scrollIntoView({behavior:"smooth", block:"nearest"}); }, 120);
+}
+
+function optsBox(){ return document.getElementById("options"); }
+
+function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+$("next-btn").onclick = function(){
+  if (index + 1 < questions.length){
+    index++;
+    renderQuestion();
+    document.querySelector("#quiz-screen .card").scrollIntoView({behavior:"smooth", block:"start"});
+  } else {
+    endQuiz();
+  }
+};
+
+function endQuiz(){
+  var pct = Math.round(score / questions.length * 100);
+  show("end-screen");
+  $("final-num").textContent = score + "/" + questions.length;
+  $("final-pct").textContent = pct + "%";
+  $("score-line").textContent = "أجبتِ عن " + score + " من " + questions.length + " سؤال";
+  var ring = document.querySelector(".ring");
+  ring.style.setProperty("--val", pct + "%");
+  ring.style.setProperty("--val", (pct * 3.6) + "deg");
+
+  var msg;
+  if (pct >= 90) msg = "ممتازة يا حياة! 🌟 جوجيتك فخور فيك بجنون، أنتِ نجمة حقيقية! 💖";
+  else if (pct >= 75) msg = "رائعة جداً! 💗 جوجيتك سعيد فيك، ذكاءك بيفتح القلب! 🌸";
+  else if (pct >= 50) msg = "أحسنتِ! 🌷 جوجيتك واثق إنك مع المراجعة تحت رح توصلين لأرقام أعلى، شايلك في عيونه! 💕";
+  else msg = "لا بأس يا قمر! 💗 جوجيتك معك وقلبه جنبك، راجعي المعلومات تحت وأعيدي المحاولة، رح تتفاجئي بنفسك! ✨";
+  $("rate-msg").textContent = msg;
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+$("restart-btn").onclick = function(){ startQuiz(); };
+$("review-btn").onclick = function(){
+  $("full-review").scrollIntoView({behavior:"smooth", block:"start"});
+};
+
+var revHeads = document.querySelectorAll(".rev-head");
+revHeads.forEach(function(head){
+  head.addEventListener("click", function(){
+    var item = head.parentElement;
+    var body = item.querySelector(".rev-body");
+    var isOpen = item.classList.contains("open");
+    revHeads.forEach(function(h){ h.parentElement.classList.remove("open"); });
+    if (!isOpen){
+      item.classList.add("open");
+      body.style.maxHeight = body.scrollHeight + "px";
+      body.style.maxHeight = body.querySelector(".rev-body-inner").scrollHeight + 60 + "px";
+    }
+  });
+});
+
+(function hearts(){
+  var bg = $("hearts-bg");
+  var emojis = ["💗","💖","🌸","💕","🌷","🎀","✨","💘"];
+  for (var i = 0; i < 18; i++){
+    var s = document.createElement("span");
+    s.className = "heart";
+    s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    s.style.left = Math.random() * 100 + "%";
+    s.style.fontSize = (14 + Math.random() * 26) + "px";
+    s.style.animationDuration = (9 + Math.random() * 14) + "s";
+    s.style.animationDelay = (-Math.random() * 20) + "s";
+    bg.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
