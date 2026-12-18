@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إلى هيامي الغالية 💖 من جوجة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Amiri for elegant Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        rosePink: '#ff4d94',
+                        deepFuchsia: '#c2185b',
+                        softBlush: '#ffe6f0',
+                        pearlWhite: '#fff9fb',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #fff0f6 0%, #ffd6e7 40%, #ffadd2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Animated Floating Hearts Background */
+        .bg-hearts-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0.45;
+            animation: floatUp linear infinite;
+            filter: drop-shadow(0 0 6px rgba(255, 77, 148, 0.3));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.55;
+            }
+            85% {
+                opacity: 0.55;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid rgba(255, 192, 203, 0.7);
+            box-shadow: 0 20px 50px rgba(194, 24, 91, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.9);
+        }
+
+        /* Gift Box Styling & Animations */
+        .gift-box-wrapper {
+            position: relative;
+            width: 240px;
+            height: 220px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        .gift-body {
+            position: absolute;
+            bottom: 0;
+            width: 220px;
+            height: 155px;
+            left: 10px;
+            background: linear-gradient(145deg, #ff3385, #c2185b);
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(194, 24, 91, 0.35), inset 0 4px 10px rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+        }
+
+        .gift-body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 36px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #ffe0ec, #ff85b3, #ffe0ec);
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+        }
+
+        .gift-lid {
+            position: absolute;
+            top: 28px;
+            left: 0;
+            width: 240px;
+            height: 48px;
+            background: linear-gradient(145deg, #ff4d94, #d81b60);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(194, 24, 91, 0.3), inset 0 2px 6px rgba(255, 255, 255, 0.4);
+            z-index: 3;
+            transition: transform 0.9s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.7s ease;
+        }
+
+        .gift-lid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 36px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #ffe0ec, #ff85b3, #ffe0ec);
+        }
+
+        /* Bow Loops */
+        .gift-bow {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            width: 110px;
+            height: 50px;
+            transition: transform 0.8s ease, opacity 0.6s ease;
+        }
+
+        .bow-left, .bow-right {
+            position: absolute;
+            top: 6px;
+            width: 52px;
+            height: 36px;
+            border: 10px solid #ff99c2;
+            border-radius: 50% 50% 0 50%;
+            box-shadow: inset 0 2px 6px rgba(255,255,255,0.8), 0 4px 10px rgba(194, 24, 91, 0.25);
+        }
+        .bow-left {
+            left: 0;
+            transform: rotate(-18deg);
+        }
+        .bow-right {
+            right: 0;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(18deg);
+        }
+        .bow-center {
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 28px;
+            height: 24px;
+            background: #ffccd5;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(194, 24, 91, 0.4);
+        }
+
+        /* Gift Opened State */
+        .gift-opened .gift-lid {
+            transform: translateY(-130px) rotate(-18deg) scale(0.9);
+            opacity: 0;
+        }
+        .gift-opened .gift-bow {
+            transform: translate(-50%, -180px) scale(0.5);
+            opacity: 0;
+        }
+        .gift-opened .gift-body {
+            transform: translateY(40px) scale(0.85);
+            opacity: 0;
+        }
+
+        .gift-glow {
+            animation: pulseGlow 2.5s infinite ease-in-out;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 77, 148, 0.4)); }
+            50% { filter: drop-shadow(0 0 35px rgba(255, 77, 148, 0.85)); }
+        }
+
+        /* Interactive Ribbon Pull Slider */
+        .slider-track {
+            position: relative;
+            background: linear-gradient(90deg, #ffccd5 0%, #ff85b3 100%);
+            border: 2px solid #ffffff;
+            box-shadow: inset 0 4px 10px rgba(194, 24, 91, 0.2), 0 8px 20px rgba(255, 77, 148, 0.25);
+            overflow: hidden;
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 4px;
+            right: 4px; /* RTL start */
+            bottom: 4px;
+            width: 58px;
+            background: linear-gradient(135deg, #ff1a75, #c2185b);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: grab;
+            box-shadow: 0 4px 12px rgba(194, 24, 91, 0.4);
+            touch-action: none;
+            z-index: 10;
+            transition: transform 0.1s ease;
+        }
+        .slider-handle:active {
+            cursor: grabbing;
+        }
+
+        /* Option Button Hover & Active */
+        .option-btn {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid #ffc2d9;
+            background: linear-gradient(to left, #ffffff, #fff5f9);
+        }
+        .option-btn:hover {
+            transform: translateY(-3px) scale(1.015);
+            border-color: #ff4d94;
+            box-shadow: 0 10px 25px rgba(255, 77, 148, 0.2);
+            background: linear-gradient(to left, #fff0f6, #ffe3ee);
+        }
+        .option-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Fade & Slide Transitions */
+        .screen-fade-enter {
+            animation: screenEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes screenEnter {
+            from { opacity: 0; transform: translateY(25px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Confetti Heart Particles */
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: confettiBurst 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        @keyframes confettiBurst {
+            0% {
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* Music Disc Spin */
+        .spin-slow {
+            animation: spin 6s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- Floating Hearts Background -->
+    <div id="bgHearts" class="bg-hearts-container"></div>
+
+    <!-- Floating Music Toggle Button -->
+    <button id="musicToggle" onclick="toggleMusic()" class="fixed top-4 left-4 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/90 backdrop-blur-md border-2 border-pink-300 shadow-lg text-deepFuchsia font-bold text-sm hover:scale-105 transition-transform" aria-label="تشغيل أو كتم الموسيقى">
+        <span id="musicIcon" class="text-lg">🎵</span>
+        <span id="musicText" class="hidden sm:inline">تشغيل اللحن</span>
+    </button>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-xl mx-auto">
+
+        <!-- ================= SCREEN 1: GIFT BOX INTRO ================= -->
+        <section id="introScreen" class="glass-card rounded-3xl p-6 sm:p-10 text-center screen-fade-enter">
+            <div class="inline-block px-4 py-1.5 rounded-full bg-pink-100 text-deepFuchsia font-bold text-sm mb-4 border border-pink-200">
+                💌 رسالة خاصة جداً
+            </div>
+            
+            <h1 class="font-amiri text-3xl sm:text-4xl font-bold text-deepFuchsia mb-2 leading-relaxed">
+                إلى أميرتي وحبيبة قلبي <span class="text-rosePink">هيامي</span>
+            </h1>
+            <p class="text-pink-700/90 text-base sm:text-lg mb-8 font-medium">
+                جوجة عملك مفاجأة صغيرة كلها حب وحنان إلك… <br>
+                اسحبي الشريط لفتح هديتك ونبلش سوا 💖
+            </p>
+
+            <!-- 3D CSS Gift Box -->
+            <div id="giftBox" class="gift-box-wrapper gift-glow my-6 cursor-pointer" onclick="triggerOpenGift()">
+                <div class="gift-bow">
+                    <div class="bow-left"></div>
+                    <div class="bow-right"></div>
+                    <div class="bow-center"></div>
+                </div>
+                <div class="gift-lid"></div>
+                <div class="gift-body flex items-end justify-center pb-5">
+                    <span class="relative z-10 bg-white/90 text-deepFuchsia text-xs font-extrabold px-3 py-1 rounded-full shadow">
+                        من جوجة لهيامي 🎀
+                    </span>
+                </div>
+            </div>
+
+            <!-- Interactive Pull Ribbon Slider (Works with Touch, Mouse, or Click) -->
+            <div class="mt-8 max-w-xs mx-auto">
+                <div id="sliderTrack" class="slider-track h-16 rounded-full flex items-center justify-center px-6">
+                    <span id="sliderPrompt" class="text-deepFuchsia font-bold text-sm sm:text-base mr-8 pointer-events-none select-none animate-pulse">
+                        ← اسحبي الشريط لليسار لفتح الهدية
+                    </span>
+                    <div id="sliderHandle" class="slider-handle" role="button" aria-label="اسحبي لفتح الهدية">
+                        <span class="text-2xl">🎀</span>
+                    </div>
+                </div>
+                <button onclick="triggerOpenGift()" class="mt-4 text-xs text-pink-600/80 underline hover:text-deepFuchsia transition">
+                    أو اضغطي هنا لفتح الصندوق مباشرة ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 2: 20 QUESTIONS ================= -->
+        <section id="quizScreen" class="hidden glass-card rounded-3xl p-6 sm:p-8 screen-fade-enter">
+            <!-- Header & Progress -->
+            <div class="flex items-center justify-between mb-3">
+                <span class="bg-pink-100 text-deepFuchsia font-bold text-xs sm:text-sm px-3 py-1 rounded-full border border-pink-200">
+                    سؤال <span id="currentQNum">1</span> من 20
+                </span>
+                <span class="text-rosePink font-bold text-sm flex items-center gap-1">
+                    ❤️ هيامي & جوجة
+                </span>
+            </div>
+
+            <!-- Pink Progress Bar -->
+            <div class="w-full h-3.5 bg-pink-100 rounded-full overflow-hidden border border-pink-200 mb-6 p-0.5">
+                <div id="progressBar" class="h-full bg-gradient-to-l from-deepFuchsia via-rosePink to-pink-400 rounded-full transition-all duration-500 ease-out" style="width: 5%;"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="text-center mb-6">
+                <div id="questionEmoji" class="text-4xl mb-3 animate-bounce">💖</div>
+                <h2 id="questionText" class="font-amiri text-2xl sm:text-3xl font-bold text-deepFuchsia leading-snug">
+                    جاري تحميل السؤال...
+                </h2>
+            </div>
+
+            <!-- Options Container -->
+            <div id="optionsContainer" class="flex flex-col gap-3.5">
+                <!-- Buttons injected via JS -->
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 3: FINAL LOVE LETTER ================= -->
+        <section id="finalScreen" class="hidden glass-card rounded-3xl p-6 sm:p-10 text-center screen-fade-enter">
+            <div class="text-5xl mb-3">👑💖👑</div>
+            <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-deepFuchsia mb-4">
+                إلى هيامي… كل دنيتي وحياتي
+            </h2>
+            
+            <div class="bg-white/80 rounded-2xl p-5 sm:p-7 border border-pink-200 shadow-inner text-right leading-loose text-pink-950 text-base sm:text-lg space-y-4 font-medium">
+                <p>
+                    <strong class="text-deepFuchsia">حبيبة قلبي هيامي،</strong>
+                </p>
+                <p>
+                    خلصتي الـ 20 سؤال، بس لو بدي اكتب مليون سؤال ومليون رسالة ما بتكفي لوصف قديه إنتي غالية على قلبي وقديه بحبك وبعشقك. 🌹
+                </p>
+                <p>
+                    شكراً من كل قلبي على وجودك معي بكل وقت، على حنانك، على ضحكتك اللي بتردلي الروح، وعلى إنك صرتي الأمان والسند وأحلى صدفة صارت بحياتي. لما تكوني جنبي، كل الدنيا بتحلو وكل شي صعب بصير سهل.
+                </p>
+                <p>
+                    بوعدك يا أميرتي إنو أبقى دائماً جنبك، أحميكي، أدللك، وأحبك أكتر كل يوم عن اليوم اللي قبله. إنتي نبض قلبي، ومصدر سعادتي، وأحلى بنت شافتها عيني بهالكون كله.
+                </p>
+                <div class="pt-4 border-t border-pink-200/80 text-center">
+                    <p class="font-amiri text-2xl font-bold text-rosePink">
+                        بحبك وبعشقك للأبد يا هيامي 💕
+                    </p>
+                    <p class="text-deepFuchsia font-extrabold mt-2 text-lg">
+                        — حبيبك جوجة ❤️
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="spawnCelebration()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-gradient-to-l from-deepFuchsia to-rosePink text-white font-bold shadow-lg hover:scale-105 active:scale-95 transition">
+                    نثر قلوب زيادة لهيامي 💖
+                </button>
+                <button onclick="restartQuiz()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-white text-deepFuchsia border-2 border-pink-300 font-bold shadow hover:bg-pink-50 active:scale-95 transition">
+                    إعادة الأسئلة من البداية 🔄
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= CUTE COMPLIMENT POPUP MODAL ================= -->
+    <div id="complimentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pink-950/35 backdrop-blur-sm">
+        <div id="complimentBox" class="bg-white rounded-3xl p-7 max-w-sm w-full text-center border-4 border-pink-300 shadow-2xl transform scale-90 opacity-0 transition-all duration-300">
+            <div class="text-5xl mb-3">🥰</div>
+            <h3 id="complimentText" class="font-amiri text-2xl sm:text-3xl font-bold text-deepFuchsia mb-3 leading-relaxed">
+                شطورة حبيبة قلب جوجة 💖
+            </h3>
+            <p class="text-pink-600/80 text-sm font-medium mb-5">
+                يسلملي هالإجابة الحلوة متل قلبك ✨
+            </p>
+            <button id="nextQuestionBtn" onclick="proceedToNextQuestion()" class="w-full py-3 rounded-full bg-gradient-to-l from-deepFuchsia to-rosePink text-white font-bold text-base shadow-lg hover:scale-105 active:scale-95 transition">
+                السؤال اللي بعده 💌
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. DATA: 20 Sweet & Affectionate Questions for Hayami
+           ========================================================= */
+        const questions = [
+            {
+                emoji: "👑",
+                q: "مين هي أجمل وأحن بنت بهالكون كله بنظر جوجة؟",
+                options: [
+                    "هيامي طبعاً بلا منازع 💖",
+                    "هيا أميرتي الحلوة 👑",
+                    "حبيبة قلب جوجة وبس ✨",
+                    "كل الخيارات السابقة أكيد! 🥰"
+                ]
+            },
+            {
+                emoji: "🌟",
+                q: "شو أكتر شي بخلي يوم جوجة يصير حلو ومليان سعادة؟",
+                options: [
+                    "صوت هيامي لما تصحى الصبح",
+                    "ضحكتها اللي بترد الروح",
+                    "وجودها بكل تفاصيل يومي",
+                    "كل ما سبق لأنها كل حياتي"
+                ]
+            },
+            {
+                emoji: "💓",
+                q: "قديه بيحبك جوجة يا عمري؟",
+                options: [
+                    "قد السما والنجوم",
+                    "قد البحر وأمواجه",
+                    "أكتر من حاله بكتير",
+                    "حب ما إله حدود ولا قياس 💕"
+                ]
+            },
+            {
+                emoji: "✨",
+                q: "كيف غيرتي حياة جوجة من يوم ما فتتي عليها؟",
+                options: [
+                    "خليتي الدنيا كلها لونها وردي",
+                    "صرتي الأمان والسند لقلبه",
+                    "علمتيه معنى الحب الحقيقي",
+                    "صرتي أحلى شي صار بحياته"
+                ]
+            },
+            {
+                emoji: "😊",
+                q: "شو أكتر شي بيعشقه جوجة لما يطلع بعيونك؟",
+                options: [
+                    "اللمعة والحنان اللي فيهم",
+                    "إنهم بيريّحو قلبه فوراً",
+                    "بيشوف فيهم مستقبله كله",
+                    "كل نظرة منك بتأسر قلبه"
+                ]
+            },
+            {
+                emoji: "🏡",
+                q: "وين بلاقي جوجة راحته وأمانه الحقيقي؟",
+                options: [
+                    "بوجود هيامي جنبه",
+                    "بحنان صوتها وكلامها",
+                    "لما تطمنه وتضحكله",
+                    "بقلب هيامي الطيب 💖"
+                ]
+            },
+            {
+                emoji: "🌹",
+                q: "شو اللقب اللي بيلبق إلك أكتر شي يا روحي؟",
+                options: [
+                    "أميرة قلب جوجة 👑",
+                    "نبض قلبي وعمري 💓",
+                    "دلوعتي وحبيبتي الحنونة 🌸",
+                    "كل ألقاب الحب إلك لحالك"
+                ]
+            },
+            {
+                emoji: "🎶",
+                q: "شو هي أحلى موسيقى بحب يسمعها جوجة دايماً؟",
+                options: [
+                    "صوت ضحكتك الحلوة",
+                    "لما تحكيلي بحبك",
+                    "سواليفك اللي ما بنمل منها",
+                    "أي كلمة بتطلع من تمك"
+                ]
+            },
+            {
+                emoji: "💌",
+                q: "لما تزعل هيامي، شو أول شي بدو يعمله جوجة؟",
+                options: [
+                    "يراضيها ويدللها فوراً",
+                    "يخليها تبتسم غصب عن الزعل",
+                    "يقلها قديه هي غالية على قلبه",
+                    "ما يخلي شي يزعل أميرته أبداً"
+                ]
+            },
+            {
+                emoji: "🌙",
+                q: "مين هو آخر شخص بفكر فيه جوجة قبل ما ينام؟",
+                options: [
+                    "هيامي القمر تبعه",
+                    "حبيبته هيا الغالية",
+                    "البنت اللي ما بتغيب عن باله",
+                    "إنتي يا كل أحلامي ✨"
+                ]
+            },
+            {
+                emoji: "☀️",
+                q: "مين هو أول شخص بدو جوجة يصبّح عليه كل يوم؟",
+                options: [
+                    "أحلى هيامي بالدنيا",
+                    "شمس يومي وفرحته",
+                    "أميرتي اللي بتسعدني",
+                    "أكيد إنتي يا روحي"
+                ]
+            },
+            {
+                emoji: "🦋",
+                q: "شو الإحساس اللي بحس فيه جوجة كل ما يشوف اسمك عالشاشة؟",
+                options: [
+                    "قلبه بدق بسرعة من الفرح",
+                    "بتطلع ابتسامة لحالها عوجهه",
+                    "بتنسي كل تعب الدنيا",
+                    "بحس إنو ملك الدنيا كلها"
+                ]
+            },
+            {
+                emoji: "🎁",
+                q: "شو هي أغلى هدية حصل عليها جوجة بحياته؟",
+                options: [
+                    "وجود هيامي بحياته",
+                    "حبك ووفائك وحنانك",
+                    "إنك اخترتي تكوني معه",
+                    "قلبك الطيب اللي ما في متله"
+                ]
+            },
+            {
+                emoji: "🎀",
+                q: "قديه بتستاهلي دلال وحنان من جوجة؟",
+                options: [
+                    "كل دلال الدنيا قليل عليكي",
+                    "دلال يومي مدى الحياة",
+                    "فوق الوصف والخيال",
+                    "بتستاهلي تبقي دايماً ملكة 👑"
+                ]
+            },
+            {
+                emoji: "💞",
+                q: "شو أكتر صفة بتجنن جوجة بشخصيتك؟",
+                options: [
+                    "طيبة قلبك وحنانك الزايد",
+                    "لطفك وأسلوبك الراقي",
+                    "خفة دمك وعفويتك",
+                    "كل تفصيلة فيكي بتجنن!"
+                ]
+            },
+            {
+                emoji: "🌈",
+                q: "إذا طلب من جوجة يتمنى أمنية وحدة، شو رح يتمنى؟",
+                options: [
+                    "تبقي معه طول العمر",
+                    "يشوفك دايماً مبسوطة ومرتاحة",
+                    "يجمعكم بيت واحد مليان حب",
+                    "كل هدول سوا إن شاء الله 💕"
+                ]
+            },
+            {
+                emoji: "🛡️",
+                q: "لمين جوجة مستعد يعمل المستحيل كرمال ضحكتها؟",
+                options: [
+                    "لهيامي الغالية وبس",
+                    "لأميرتي الحلوة هيا",
+                    "لحبيبة قلبه الأبدية",
+                    "للبنت اللي بتستاهل الكون كله"
+                ]
+            },
+            {
+                emoji: "🕊️",
+                q: "بشو بدو يشكرك جوجة من كل قلبه؟",
+                options: [
+                    "لإنك دايماً جنبه بكل وقت",
+                    "على صبرك وحبك وحنانك",
+                    "لإنك بتفهميه وبتسعديه",
+                    "على كل لحظة حلوة معك"
+                ]
+            },
+            {
+                emoji: "💍",
+                q: "مين هي شريكة الحياة اللي اختارها قلب جوجة؟",
+                options: [
+                    "هيامي وإنتي وبس ❤️",
+                    "هيا حبيبة عمري",
+                    "إنتي من دون أي شك",
+                    "إلى الأبد إنتي 💖"
+                ]
+            },
+            {
+                emoji: "🥰",
+                q: "وآخر سؤال… بتعرفي إنو جوجة بيعشقك بجنون؟",
+                options: [
+                    "أي بعرف وأنا بعشقه كمان! 💖",
+                    "أكيد يا قلبي وإلك كل حبي",
+                    "وممتنة لكل لحظة معك يا جوجة",
+                    "يلا خليني شوف الرسالة الأخيرة 💌"
+                ]
+            }
+        ];
+
+        // Diverse cute Syrian/romantic compliments shown after each answer
+        const compliments = [
+            "شطورة حبيبة قلب جوجة 💖",
+            "برافو يا أميرتي 👑",
+            "يا عمري إنتي، إجابتك متل قلبك بتجنن ✨",
+            "يسلملي هالعقل والقلب الحنون 💕",
+            "أحلى هيامي بالدنيا كلها 🌹",
+            "إجابة صح 100% يا نبض قلبي ❤️",
+            "يا ويلي شو بحبك وبعشقك يا هيا 🥰",
+            "دخيل هالإيدين اللي عم تختار 💖",
+            "والله إنك أروع بنت بالكون كله 👑",
+            "بتاخدي العقل متل دايماً يا روحي ✨",
+            "قلبي عم يرفرف من الفرح يا هيامي 💓",
+            "إنتي الصح كله بعيون جوجة 🌸",
+            "يسلملي الذوق والحنان يا عمري 🎀",
+            "أحلى وأغلى إجابة شفتها بحياتي 💕"
+        ];
+
+        let currentQIndex = 0;
+        let hasOpenedGift = false;
+
+        /* =========================================================
+           2. SOFT MUSIC BOX AUDIO (Web Audio API - Romantic Melody)
+           ========================================================= */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyTimer = null;
+        let noteIndex = 0;
+
+        // Gentle romantic lullaby/music-box notes (Hz)
+        const melody = [
+            { f: 523.25, d: 0.6 }, // C5
+            { f: 659.25, d: 0.6 }, // E5
+            { f: 783.99, d: 0.6 }, // G5
+            { f: 987.77, d: 1.0 }, // B5
+            { f: 880.00, d: 0.6 }, // A5
+            { f: 783.99, d: 0.8 }, // G5
+            { f: 659.25, d: 0.6 }, // E5
+            { f: 587.33, d: 1.0 }, // D5
+            { f: 523.25, d: 0.6 }, // C5
+            { f: 587.33, d: 0.6 }, // D5
+            { f: 659.25, d: 0.8 }, // E5
+            { f: 783.99, d: 1.2 }, // G5
+            { f: 698.46, d: 0.6 }, // F5
+            { f: 659.25, d: 0.6 }, // E5
+            { f: 587.33, d: 0.8 }, // D5
+            { f: 523.25, d: 1.4 }  // C5
+        ];
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playMusicBoxNote(freq, duration) {
+            if (!audioCtx || !isMusicPlaying) return;
+            const now = audioCtx.currentTime;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            // Sine + soft triangle overtone for dreamy music box feel
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            const osc2 = audioCtx.createOscillator();
+            const gain2 = audioCtx.createGain();
+            osc2.type = 'triangle';
+            osc2.frequency.setValueAtTime(freq * 2, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.09, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.6);
+
+            gain2.gain.setValueAtTime(0.0001, now);
+            gain2.gain.exponentialRampToValueAtTime(0.02, now + 0.02);
+            gain2.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.25);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc2.connect(gain2);
+            gain2.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc2.start(now);
+            osc.stop(now + duration + 0.7);
+            osc2.stop(now + duration + 0.7);
+        }
+
+        function scheduleNextNote() {
+            if (!isMusicPlaying) return;
+            const current = melody[noteIndex];
+            playMusicBoxNote(current.f, current.d);
+            noteIndex = (noteIndex + 1) % melody.length;
+            melodyTimer = setTimeout(scheduleNextNote, current.d * 750);
+        }
+
+        function startMusic() {
+            initAudio();
+            if (isMusicPlaying) return;
+            isMusicPlaying = true;
+            updateMusicButton();
+            scheduleNextNote();
+        }
+
+        function stopMusic() {
+            isMusicPlaying = false;
+            if (melodyTimer) clearTimeout(melodyTimer);
+            updateMusicButton();
+        }
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        }
+
+        function updateMusicButton() {
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicText');
+            if (isMusicPlaying) {
+                icon.textContent = '🎶';
+                icon.classList.add('spin-slow');
+                text.textContent = 'اللحن شغّال';
+            } else {
+                icon.textContent = '🔇';
+                icon.classList.remove('spin-slow');
+                text.textContent = 'تشغيل اللحن';
+            }
+        }
+
+        /* =========================================================
+           3. BACKGROUND FLOATING HEARTS
+           ========================================================= */
+        function createFloatingHearts() {
+            const container = document.getElementById('bgHearts');
+            const heartChars = ['💖', '💕', '💗', '💓', '🌸', '✨', '🩷'];
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 14) + 'px';
+                heart.style.animationDuration = (Math.random() * 8 + 7) + 's';
+                heart.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(heart);
+            }
+        }
+        createFloatingHearts();
+
+        /* =========================================================
+           4. CONFETTI HEARTS BURST EFFECT
+           ========================================================= */
+        function spawnConfettiBurst(originX = window.innerWidth / 2, originY = window.innerHeight / 2, count = 24) {
+            const emojis = ['💖', '💕', '💗', '👑', '🌹', '✨', '🩷', '🎀'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = originX + 'px';
+                el.style.top = originY + 'px';
+                el.style.fontSize = (Math.random() * 18 + 16) + 'px';
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 220 + 80;
+                const tx = Math.cos(angle) * distance + 'px';
+                const ty = (Math.sin(angle) * distance - 120) + 'px';
+                const rot = (Math.random() * 360 - 180) + 'deg';
+
+                el.style.setProperty('--tx', tx);
+                el.style.setProperty('--ty', ty);
+                el.style.setProperty('--rot', rot);
+
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1700);
+            }
+        }
+
+        function spawnCelebration() {
+            spawnConfettiBurst(window.innerWidth * 0.3, window.innerHeight * 0.4, 18);
+            setTimeout(() => spawnConfettiBurst(window.innerWidth * 0.7, window.innerHeight * 0.4, 18), 200);
+            setTimeout(() => spawnConfettiBurst(window.innerWidth * 0.5, window.innerHeight * 0.3, 24), 400);
+        }
+
+        /* =========================================================
+           5. INTERACTIVE RIBBON SLIDER LOGIC
+           ========================================================= */
+        const sliderTrack = document.getElementById('sliderTrack');
+        const sliderHandle = document.getElementById('sliderHandle');
+        let isDragging = false;
+        let startX = 0;
+
+        function startDrag(e) {
+            if (hasOpenedGift) return;
+            isDragging = true;
+            startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+            sliderHandle.style.transition = 'none';
+        }
+
+        function onDrag(e) {
+            if (!isDragging || hasOpenedGift) return;
+            const currentX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+            // In RTL, pulling left means delta is negative (startX - currentX > 0)
+            const diff = startX - currentX;
+            const maxDrag = sliderTrack.offsetWidth - sliderHandle.offsetWidth - 10;
+            const clamped = Math.max(0, Math.min(diff, maxDrag));
+
+            sliderHandle.style.transform = `translateX(-${clamped}px)`;
+
+            if (clamped >= maxDrag * 0.72) {
+                isDragging = false;
+                triggerOpenGift();
+            }
+        }
+
+        function endDrag() {
+            if (!isDragging || hasOpenedGift) return;
+            isDragging = false;
+            sliderHandle.style.transition = 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            sliderHandle.style.transform = 'translateX(0px)';
+        }
+
+        sliderHandle.addEventListener('mousedown', startDrag);
+        window.addEventListener('mousemove', onDrag);
+        window.addEventListener('mouseup', endDrag);
+
+        sliderHandle.addEventListener('touchstart', startDrag, { passive: true });
+        window.addEventListener('touchmove', onDrag, { passive: true });
+        window.addEventListener('touchend', endDrag);
+
+        /* =========================================================
+           6. GIFT OPENING & QUIZ FLOW
+           ========================================================= */
+        function triggerOpenGift() {
+            if (hasOpenedGift) return;
+            hasOpenedGift = true;
+
+            // Start the soft music box melody on user interaction
+            startMusic();
+
+            // Animate gift box opening
+            const giftBox = document.getElementById('giftBox');
+            giftBox.classList.add('gift-opened');
+            giftBox.classList.remove('gift-glow');
+
+            // Heart burst celebration
+            const rect = giftBox.getBoundingClientRect();
+            spawnConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 35);
+
+            // Switch to quiz screen
+            setTimeout(() => {
+                document.getElementById('introScreen').classList.add('hidden');
+                const quizScreen = document.getElementById('quizScreen');
+                quizScreen.classList.remove('hidden');
+                renderQuestion();
+            }, 950);
+        }
+
+        function renderQuestion() {
+            const qObj = questions[currentQIndex];
+            document.getElementById('currentQNum').textContent = currentQIndex + 1;
+            document.getElementById('questionEmoji').textContent = qObj.emoji;
+            document.getElementById('questionText').textContent = qObj.q;
+
+            // Update progress bar
+            const percent = ((currentQIndex + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = percent + '%';
+
+            // Render options
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            qObj.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full text-right px-5 py-4 rounded-2xl text-pink-950 font-bold text-base sm:text-lg flex items-center justify-between gap-3';
+                btn.innerHTML = `
+                    <span>${optText}</span>
+                    <span class="text-rosePink text-xl flex-shrink-0">💗</span>
+                `;
+                btn.onclick = (event) => handleAnswerClick(event);
+                container.appendChild(btn);
+            });
+        }
+
+        function handleAnswerClick(event) {
+            const x = event.clientX || window.innerWidth / 2;
+            const y = event.clientY || window.innerHeight / 2;
+            spawnConfettiBurst(x, y, 16);
+
+            // Pick a sweet compliment
+            const randomCompliment = compliments[currentQIndex % compliments.length];
+            document.getElementById('complimentText').textContent = randomCompliment;
+
+            // Update button label if last question
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            if (currentQIndex === questions.length - 1) {
+                nextBtn.textContent = "اقرئي رسالتك الأخيرة من جوجة 💌";
+            } else {
+                nextBtn.textContent = "السؤال اللي بعده 💕";
+            }
+
+            // Show modal with smooth animation
+            const modal = document.getElementById('complimentModal');
+            const box = document.getElementById('complimentBox');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                box.classList.remove('scale-90', 'opacity-0');
+                box.classList.add('scale-100', 'opacity-100');
+            }, 20);
+        }
+
+        function proceedToNextQuestion() {
+            const modal = document.getElementById('complimentModal');
+            const box = document.getElementById('complimentBox');
+            box.classList.remove('scale-100', 'opacity-100');
+            box.classList.add('scale-90', 'opacity-0');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+
+                currentQIndex++;
+                if (currentQIndex < questions.length) {
+                    renderQuestion();
+                } else {
+                    showFinalLetter();
+                }
+            }, 250);
+        }
+
+        function showFinalLetter() {
+            document.getElementById('quizScreen').classList.add('hidden');
+            const finalScreen = document.getElementById('finalScreen');
+            finalScreen.classList.remove('hidden');
+            spawnCelebration();
+        }
+
+        function restartQuiz() {
+            currentQIndex = 0;
+            document.getElementById('finalScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            renderQuestion();
+        }
+    </script>
+</body>
+</html>
